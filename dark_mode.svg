@@ -444,18 +444,18 @@ animation: reveal 2.6s steps(52) 0.25s backwards;}
 <clipPath id="barClip"><rect x="20" y="464" width="258.0" height="9" rx="4.5"/></clipPath>
 <rect x="20" y="464" width="258.0" height="9" rx="4.5" fill="#21262d"/>
 <g clip-path="url(#barClip)">
-<rect x="20.00" y="464" width="104.81" height="9" fill="#3178c6"/>
-<rect x="124.81" y="464" width="69.27" height="9" fill="#f1e05a"/>
-<rect x="194.08" y="464" width="55.84" height="9" fill="#F05138"/>
-<rect x="249.92" y="464" width="7.48" height="9" fill="#A97BFF"/>
-<rect x="257.40" y="464" width="5.98" height="9" fill="#f34b7d"/>
-<rect x="263.38" y="464" width="14.62" height="9" fill="#8b949e"/>
+<rect x="20.00" y="464" width="105.38" height="9" fill="#3178c6"/>
+<rect x="125.38" y="464" width="68.92" height="9" fill="#f1e05a"/>
+<rect x="194.30" y="464" width="55.71" height="9" fill="#F05138"/>
+<rect x="250.01" y="464" width="7.46" height="9" fill="#A97BFF"/>
+<rect x="257.46" y="464" width="5.93" height="9" fill="#f34b7d"/>
+<rect x="263.39" y="464" width="14.61" height="9" fill="#8b949e"/>
 </g>
 <g font-size="10.5px" fill="#c9d1d9">
 <circle cx="24" cy="489" r="4" fill="#3178c6"/>
-<text x="34" y="493">TypeScript <tspan class="cc">40.6%</tspan></text>
+<text x="34" y="493">TypeScript <tspan class="cc">40.8%</tspan></text>
 <circle cx="159" cy="489" r="4" fill="#f1e05a"/>
-<text x="169" y="493">JavaScript <tspan class="cc">26.9%</tspan></text>
+<text x="169" y="493">JavaScript <tspan class="cc">26.7%</tspan></text>
 <circle cx="24" cy="508" r="4" fill="#F05138"/>
 <text x="34" y="512">Swift <tspan class="cc">21.6%</tspan></text>
 <circle cx="159" cy="508" r="4" fill="#A97BFF"/>
@@ -465,27 +465,27 @@ animation: reveal 2.6s steps(52) 0.25s backwards;}
 <circle cx="159" cy="527" r="4" fill="#8b949e"/>
 <text x="169" y="531">Other <tspan class="cc">5.7%</tspan></text>
 </g>
-<polygon points="511.8,316.0 511.8,316.0 515.9,316.0 520.0,316.0 524.0,315.7 528.1,315.7 532.2,315.7 536.3,315.7 540.4,315.3 544.4,315.3 548.5,315.3 552.6,315.0 556.7,315.0 560.8,315.0 564.8,315.0 568.9,314.7 573.0,314.7 577.1,314.7 581.2,313.3 585.2,313.3 589.3,313.0 593.4,313.0 687.2,309.1 691.3,309.0 695.4,308.8 699.5,308.7 703.6,308.5 707.6,308.4 711.7,308.3 715.8,308.2 719.9,308.0 724.0,307.9 728.0,307.8 732.1,307.6 736.2,307.5 740.3,307.4 744.4,307.2 756.6,306.7 830.0,300.5 834.1,300.5 838.2,300.5 842.3,300.5 846.4,300.5 850.4,300.5 854.5,300.5 858.6,300.5 862.7,300.5 866.8,300.5 870.8,300.3 874.9,300.1 879.0,300.0 879.0,316.0" fill="#a5d6ff" opacity="0.14"/>
-<polyline id="trend_line" points="511.8,316.0 515.9,316.0 520.0,316.0 524.0,315.7 528.1,315.7 532.2,315.7 536.3,315.7 540.4,315.3 544.4,315.3 548.5,315.3 552.6,315.0 556.7,315.0 560.8,315.0 564.8,315.0 568.9,314.7 573.0,314.7 577.1,314.7 581.2,313.3 585.2,313.3 589.3,313.0 593.4,313.0 687.2,309.1 691.3,309.0 695.4,308.8 699.5,308.7 703.6,308.5 707.6,308.4 711.7,308.3 715.8,308.2 719.9,308.0 724.0,307.9 728.0,307.8 732.1,307.6 736.2,307.5 740.3,307.4 744.4,307.2 756.6,306.7 830.0,300.5 834.1,300.5 838.2,300.5 842.3,300.5 846.4,300.5 850.4,300.5 854.5,300.5 858.6,300.5 862.7,300.5 866.8,300.5 870.8,300.3 874.9,300.1 879.0,300.0" fill="none" stroke="#a5d6ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="511.8,316.0 511.8,316.0 515.9,316.0 520.0,315.7 524.0,315.7 528.1,315.7 532.2,315.7 536.3,315.3 540.4,315.3 544.4,315.3 548.5,315.0 552.6,315.0 556.7,315.0 560.8,315.0 564.8,314.7 568.9,314.7 573.0,314.7 577.1,313.4 581.2,313.4 585.2,313.0 589.3,313.0 683.2,309.1 687.2,309.0 691.3,308.9 695.4,308.7 699.5,308.6 703.6,308.5 707.6,308.4 711.7,308.3 715.8,308.1 719.9,308.0 724.0,307.9 728.0,307.7 732.1,307.6 736.2,307.5 740.3,307.3 752.5,306.8 826.0,300.7 830.0,300.7 834.1,300.7 838.2,300.7 842.3,300.7 846.4,300.7 850.4,300.7 854.5,300.7 858.6,300.7 862.7,300.7 866.8,300.5 870.8,300.3 874.9,300.2 879.0,300.0 879.0,316.0" fill="#a5d6ff" opacity="0.14"/>
+<polyline id="trend_line" points="511.8,316.0 515.9,316.0 520.0,315.7 524.0,315.7 528.1,315.7 532.2,315.7 536.3,315.3 540.4,315.3 544.4,315.3 548.5,315.0 552.6,315.0 556.7,315.0 560.8,315.0 564.8,314.7 568.9,314.7 573.0,314.7 577.1,313.4 581.2,313.4 585.2,313.0 589.3,313.0 683.2,309.1 687.2,309.0 691.3,308.9 695.4,308.7 699.5,308.6 703.6,308.5 707.6,308.4 711.7,308.3 715.8,308.1 719.9,308.0 724.0,307.9 728.0,307.7 732.1,307.6 736.2,307.5 740.3,307.3 752.5,306.8 826.0,300.7 830.0,300.7 834.1,300.7 838.2,300.7 842.3,300.7 846.4,300.7 850.4,300.7 854.5,300.7 858.6,300.7 862.7,300.7 866.8,300.5 870.8,300.3 874.9,300.2 879.0,300.0" fill="none" stroke="#a5d6ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="879.0" cy="300.0" r="2.6" fill="#3fb950"/>
 <text x="318" y="515" fill="#c9d1d9"><tspan class="addColor">kaya@myfutureself</tspan><tspan class="cc">:</tspan><tspan class="value">~</tspan><tspan class="cc">$</tspan></text>
 <rect class="cursor" x="532.2" y="501" width="10.2" height="18" fill="#c9d1d9"/>
 <text x="318" y="40" fill="#c9d1d9">
 <tspan x="318" y="40">Engineering</tspan> ───────────────────────────────────────────────────
-<tspan x="318" y="65" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ........................ </tspan><tspan class="value" id="age_data">22 years, 10 months, 12 days</tspan>
+<tspan x="318" y="65" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ........................ </tspan><tspan class="value" id="age_data">22 years, 10 months, 13 days</tspan>
 <tspan x="318" y="90" class="cc">. </tspan><tspan class="key">Platforms</tspan>:<tspan class="cc"> ................................ </tspan><tspan class="value">iOS, Android, Web</tspan>
 <tspan x="318" y="115" class="cc">. </tspan><tspan class="key">Languages</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">Swift, TypeScript, Python</tspan>
 <tspan x="318" y="140" class="cc">. </tspan><tspan class="key">Frameworks</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">SwiftUI, React Native, Next.js</tspan>
 <tspan x="318" y="165" class="cc">. </tspan><tspan class="key">Toolchain</tspan>:<tspan class="cc"> ... </tspan><tspan class="value">Claude Code, Codex, Ghostty, Wispr Flow, Herdr</tspan>
 <tspan x="318" y="215">MyFutureSelf</tspan> ──────────────────────────────────────────────────
-<tspan x="318" y="240" class="cc">. </tspan><tspan class="key">Downloads</tspan>:<tspan class="cc" id="downloads_data_dots"> .... </tspan><tspan class="value" id="downloads_data">111,062</tspan> | <tspan class="key">Paid subscriptions</tspan>:<tspan class="cc" id="paid_data_dots"> ......... </tspan><tspan class="value" id="paid_data">6,071</tspan>
-<tspan x="318" y="265" class="cc">. </tspan><tspan class="key">ARR</tspan>:<tspan class="cc" id="arr_data_dots"> .... </tspan><tspan class="value" id="arr_data">$231K</tspan> | <tspan class="key">Actions</tspan>:<tspan class="cc" id="actions_data_dots"> .......................... </tspan><tspan class="value" id="actions_data">210,714</tspan>
-<tspan x="318" y="290" class="cc">. </tspan><tspan class="key">Rating</tspan>:<tspan class="cc" id="rating_data_dots"> .... </tspan><tspan class="value" id="rating_data">4.6</tspan> | <tspan class="key">Ratings</tspan>:<tspan class="cc" id="reviews_data_dots"> ........................... </tspan><tspan class="value" id="reviews_data">2,817</tspan>
-<tspan x="318" y="315" class="cc">. </tspan><tspan class="key">Downloads (90d)</tspan>:                                      <tspan class="addColor" id="trend_data">+48,062</tspan>
+<tspan x="318" y="240" class="cc">. </tspan><tspan class="key">Downloads</tspan>:<tspan class="cc" id="downloads_data_dots"> .... </tspan><tspan class="value" id="downloads_data">111,560</tspan> | <tspan class="key">Paid subscriptions</tspan>:<tspan class="cc" id="paid_data_dots"> ......... </tspan><tspan class="value" id="paid_data">6,097</tspan>
+<tspan x="318" y="265" class="cc">. </tspan><tspan class="key">ARR</tspan>:<tspan class="cc" id="arr_data_dots"> .... </tspan><tspan class="value" id="arr_data">$233K</tspan> | <tspan class="key">Actions</tspan>:<tspan class="cc" id="actions_data_dots"> .......................... </tspan><tspan class="value" id="actions_data">212,141</tspan>
+<tspan x="318" y="290" class="cc">. </tspan><tspan class="key">Rating</tspan>:<tspan class="cc" id="rating_data_dots"> .... </tspan><tspan class="value" id="rating_data">4.6</tspan> | <tspan class="key">Ratings</tspan>:<tspan class="cc" id="reviews_data_dots"> ........................... </tspan><tspan class="value" id="reviews_data">2,831</tspan>
+<tspan x="318" y="315" class="cc">. </tspan><tspan class="key">Downloads (90d)</tspan>:                                      <tspan class="addColor" id="trend_data">+48,560</tspan>
 <tspan x="318" y="365">GitHub</tspan> ────────────────────────────────────────────────────────
-<tspan x="318" y="390" class="cc">. </tspan><tspan class="key">PRs merged</tspan>:<tspan class="cc" id="pr_data_dots"> .......................................... </tspan><tspan class="value" id="pr_data">11,678</tspan>
-<tspan x="318" y="415" class="cc">. </tspan><tspan class="key">Contributions (1y)</tspan>:<tspan class="cc" id="contribution_data_dots"> .................................. </tspan><tspan class="value" id="contribution_data">83,620</tspan>
-<tspan x="318" y="440" class="cc">. </tspan><tspan class="key">Lines added</tspan>:<tspan class="cc" id="loc_add_dots"> ..................................... </tspan><tspan class="addColor" id="loc_add">44,168,208</tspan>
-<tspan x="318" y="465" class="cc">. </tspan><tspan class="key">Lines removed</tspan>:<tspan class="cc" id="loc_del_dots"> ................................... </tspan><tspan class="delColor" id="loc_del">23,612,360</tspan>
+<tspan x="318" y="390" class="cc">. </tspan><tspan class="key">PRs merged</tspan>:<tspan class="cc" id="pr_data_dots"> .......................................... </tspan><tspan class="value" id="pr_data">11,831</tspan>
+<tspan x="318" y="415" class="cc">. </tspan><tspan class="key">Contributions (1y)</tspan>:<tspan class="cc" id="contribution_data_dots"> .................................. </tspan><tspan class="value" id="contribution_data">84,742</tspan>
+<tspan x="318" y="440" class="cc">. </tspan><tspan class="key">Lines added</tspan>:<tspan class="cc" id="loc_add_dots"> ..................................... </tspan><tspan class="addColor" id="loc_add">44,484,783</tspan>
+<tspan x="318" y="465" class="cc">. </tspan><tspan class="key">Lines removed</tspan>:<tspan class="cc" id="loc_del_dots"> ................................... </tspan><tspan class="delColor" id="loc_del">23,798,825</tspan>
 </text>
 </svg>
