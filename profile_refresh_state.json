@@ -1,6 +1,6 @@
 {
-  "metricsGeneratedAt": "2026-12-01T05:16:40.160Z",
-  "refreshedAt": "2026-12-02T03:27:17.677750Z",
-  "refreshedOn": "2026-12-02",
-  "trigger": "schedule"
+  "metricsGeneratedAt": "2026-12-03T05:17:00.588Z",
+  "refreshedAt": "2026-12-03T08:01:21.917916Z",
+  "refreshedOn": "2026-12-03",
+  "trigger": "repository_dispatch"
 }

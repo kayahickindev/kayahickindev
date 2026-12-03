@@ -1,19 +1,19 @@
 {
   "languages": [
     {
-      "bytes": 181099381,
+      "bytes": 181104683,
       "name": "PLpgSQL"
     },
     {
-      "bytes": 132102876,
+      "bytes": 132765540,
       "name": "TypeScript"
     },
     {
-      "bytes": 86393755,
+      "bytes": 86587466,
       "name": "JavaScript"
     },
     {
-      "bytes": 69829900,
+      "bytes": 70491095,
       "name": "Swift"
     },
     {
@@ -21,15 +21,15 @@
       "name": "HTML"
     },
     {
-      "bytes": 9345807,
+      "bytes": 9383082,
       "name": "Kotlin"
     },
     {
-      "bytes": 7432475,
+      "bytes": 7450764,
       "name": "C++"
     },
     {
-      "bytes": 7341269,
+      "bytes": 7426660,
       "name": "Python"
     },
     {
@@ -37,15 +37,15 @@
       "name": "CSS"
     },
     {
-      "bytes": 2342160,
+      "bytes": 2352349,
       "name": "Shell"
     },
     {
-      "bytes": 2108864,
+      "bytes": 2125374,
       "name": "Objective-C++"
     },
     {
-      "bytes": 973013,
+      "bytes": 973813,
       "name": "Objective-C"
     },
     {
@@ -53,7 +53,7 @@
       "name": "Ruby"
     },
     {
-      "bytes": 371043,
+      "bytes": 371288,
       "name": "Java"
     },
     {
@@ -61,7 +61,7 @@
       "name": "CMake"
     },
     {
-      "bytes": 106533,
+      "bytes": 106653,
       "name": "C"
     },
     {
