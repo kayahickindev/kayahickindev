@@ -5,19 +5,19 @@
       "name": "PLpgSQL"
     },
     {
-      "bytes": 134534391,
+      "bytes": 134557295,
       "name": "TypeScript"
     },
     {
-      "bytes": 88744574,
+      "bytes": 88992347,
       "name": "JavaScript"
     },
     {
-      "bytes": 72560360,
+      "bytes": 72723010,
       "name": "Swift"
     },
     {
-      "bytes": 18641141,
+      "bytes": 18642175,
       "name": "HTML"
     },
     {
@@ -25,19 +25,19 @@
       "name": "Kotlin"
     },
     {
+      "bytes": 7511120,
+      "name": "Python"
+    },
+    {
       "bytes": 7496503,
       "name": "C++"
     },
     {
-      "bytes": 7434303,
-      "name": "Python"
-    },
-    {
-      "bytes": 4518218,
+      "bytes": 4519265,
       "name": "CSS"
     },
     {
-      "bytes": 2402341,
+      "bytes": 2418598,
       "name": "Shell"
     },
     {
