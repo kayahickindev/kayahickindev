@@ -1,9 +1,9 @@
 {
   "repositories": {
     "MyFutureSelf/MyFutureSelf": {
-      "additions": 4699650,
-      "deletions": 1735581,
-      "headOid": "e27e8688ce472eab3fc4e10ac775817bcb742f72"
+      "additions": 4711723,
+      "deletions": 1737046,
+      "headOid": "8114087a3f5ae936a3a2ee701dbfd63e22f96f22"
     },
     "MyFutureSelf/candidate-skills-assessment": {
       "additions": 363284,
@@ -26,9 +26,9 @@
       "headOid": "688a73136a82672644e930be5dae651f8b2db8aa"
     },
     "MyFutureSelf/mfs-company-brain": {
-      "additions": 22053671,
-      "deletions": 16895301,
-      "headOid": "8fd9b21acc041a883149ea72ff06026161c74c97"
+      "additions": 22164407,
+      "deletions": 16986763,
+      "headOid": "2ae6307eec80439575b51fe65e84545ab2cb89fa"
     },
     "MyFutureSelf/mfs-company-map": {
       "additions": 461836,
@@ -66,14 +66,14 @@
       "headOid": "fc033b033c62152d40ca48b54eaf59297cc439eb"
     },
     "MyFutureSelf/myfutureself-android": {
-      "additions": 2407623,
-      "deletions": 559883,
-      "headOid": "506ce64323eba201dc7cdf90e74dfda3dcb2312c"
+      "additions": 2409013,
+      "deletions": 559889,
+      "headOid": "3ec3b09db0765be0b5e1efc5c0302c32d3ad6028"
     },
     "MyFutureSelf/myfutureself-edu": {
-      "additions": 11903368,
-      "deletions": 4006981,
-      "headOid": "b2e7251b3a65731e53c5458db0deb0677b53eb70"
+      "additions": 11903864,
+      "deletions": 4007106,
+      "headOid": "a33d740c596c8774cf916ca45a1c388b4deada0f"
     },
     "MyFutureSelf/myfutureself-raise-crm": {
       "additions": 177227,
@@ -98,7 +98,7 @@
     "PostHog/posthog-js": {
       "additions": 44,
       "deletions": 1,
-      "headOid": "e65eeb57eb1f86e5311563ea543760a95b6459a8"
+      "headOid": "50475c91bd3722a67a568717426662e8b92ebae4"
     },
     "hperwin/NotchLimits": {
       "additions": 312,
@@ -153,7 +153,7 @@
     "kayahickindev/kayahickindev": {
       "additions": 9201,
       "deletions": 4219,
-      "headOid": "a159b6ebad6820774976578195ea775c7b936a36"
+      "headOid": "a18c3a4f070b33dea895c4f631ffe65f904f752d"
     },
     "kayahickindev/leadboost-sites": {
       "additions": 220505,
@@ -203,7 +203,7 @@
     "react/react-native": {
       "additions": 156,
       "deletions": 3,
-      "headOid": "40cead470195aee4d5c07948465f317fcd6db1b4"
+      "headOid": "a04d9cc4c5bec93223653914d001c4a33cfd9589"
     },
     "superwall/expo-superwall": {
       "additions": 70,
