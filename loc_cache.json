@@ -1,9 +1,9 @@
 {
   "repositories": {
     "MyFutureSelf/MyFutureSelf": {
-      "additions": 4711723,
-      "deletions": 1737046,
-      "headOid": "8114087a3f5ae936a3a2ee701dbfd63e22f96f22"
+      "additions": 4718178,
+      "deletions": 1737997,
+      "headOid": "3b8eff714f2173f3717c892195ec78b811bff08c"
     },
     "MyFutureSelf/candidate-skills-assessment": {
       "additions": 363284,
@@ -26,9 +26,9 @@
       "headOid": "688a73136a82672644e930be5dae651f8b2db8aa"
     },
     "MyFutureSelf/mfs-company-brain": {
-      "additions": 22164407,
-      "deletions": 16986763,
-      "headOid": "2ae6307eec80439575b51fe65e84545ab2cb89fa"
+      "additions": 22341151,
+      "deletions": 17109416,
+      "headOid": "c0c56f38567295281ca59dc9a709ff631e70c60a"
     },
     "MyFutureSelf/mfs-company-map": {
       "additions": 461836,
@@ -46,9 +46,9 @@
       "headOid": "c5efc09d3b7823e609aec3e54b5bcca6e79c3bd0"
     },
     "MyFutureSelf/mfs-design-lab": {
-      "additions": 1327341,
-      "deletions": 475262,
-      "headOid": "b3851661899654c57ae005eeec59bb85e60c3b07"
+      "additions": 1328461,
+      "deletions": 475637,
+      "headOid": "650b842919a338aeca7308b5cd0e44b54a8eff43"
     },
     "MyFutureSelf/mfs-gtm": {
       "additions": 324994,
@@ -66,14 +66,14 @@
       "headOid": "fc033b033c62152d40ca48b54eaf59297cc439eb"
     },
     "MyFutureSelf/myfutureself-android": {
-      "additions": 2409013,
-      "deletions": 559889,
-      "headOid": "3ec3b09db0765be0b5e1efc5c0302c32d3ad6028"
+      "additions": 2409336,
+      "deletions": 559890,
+      "headOid": "bad43d943366c94210de71ae9e117b16acc9761e"
     },
     "MyFutureSelf/myfutureself-edu": {
-      "additions": 11903864,
-      "deletions": 4007106,
-      "headOid": "a33d740c596c8774cf916ca45a1c388b4deada0f"
+      "additions": 11908190,
+      "deletions": 4008502,
+      "headOid": "5efc210a2d3eed5f974fde37e54590223b2d9bc7"
     },
     "MyFutureSelf/myfutureself-raise-crm": {
       "additions": 177227,
@@ -98,7 +98,7 @@
     "PostHog/posthog-js": {
       "additions": 44,
       "deletions": 1,
-      "headOid": "50475c91bd3722a67a568717426662e8b92ebae4"
+      "headOid": "0b376f9420e348b4ebe7bd8c6b786c3cace5de0a"
     },
     "hperwin/NotchLimits": {
       "additions": 312,
@@ -153,7 +153,7 @@
     "kayahickindev/kayahickindev": {
       "additions": 9201,
       "deletions": 4219,
-      "headOid": "a18c3a4f070b33dea895c4f631ffe65f904f752d"
+      "headOid": "e4f80fe263245b7eb9f595efb3f2d53fc5ca1bce"
     },
     "kayahickindev/leadboost-sites": {
       "additions": 220505,
