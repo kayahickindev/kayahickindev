@@ -1,9 +1,9 @@
 {
   "repositories": {
     "MyFutureSelf/MyFutureSelf": {
-      "additions": 4718178,
-      "deletions": 1737997,
-      "headOid": "3b8eff714f2173f3717c892195ec78b811bff08c"
+      "additions": 4726361,
+      "deletions": 1739252,
+      "headOid": "0296162c45ca2bd454e4055282665cb0d8ad0bac"
     },
     "MyFutureSelf/candidate-skills-assessment": {
       "additions": 363284,
@@ -11,9 +11,9 @@
       "headOid": "2ddbd117cb31a4fc6fd5bb25003fa85e5aba40c6"
     },
     "MyFutureSelf/mfs-ai-warmup": {
-      "additions": 9628,
-      "deletions": 718,
-      "headOid": "bc707f6c77f84be3aab88fecafafd04a9fe79b25"
+      "additions": 10414,
+      "deletions": 834,
+      "headOid": "4e17d2062ace487a8969182a761449389411c5d2"
     },
     "MyFutureSelf/mfs-business-automation": {
       "additions": 9317,
@@ -26,9 +26,9 @@
       "headOid": "688a73136a82672644e930be5dae651f8b2db8aa"
     },
     "MyFutureSelf/mfs-company-brain": {
-      "additions": 22341151,
-      "deletions": 17109416,
-      "headOid": "c0c56f38567295281ca59dc9a709ff631e70c60a"
+      "additions": 22586769,
+      "deletions": 17240906,
+      "headOid": "2a4da63dd0e42b6aa23b9e33430db94d5b9f628e"
     },
     "MyFutureSelf/mfs-company-map": {
       "additions": 461836,
@@ -46,9 +46,9 @@
       "headOid": "c5efc09d3b7823e609aec3e54b5bcca6e79c3bd0"
     },
     "MyFutureSelf/mfs-design-lab": {
-      "additions": 1328461,
-      "deletions": 475637,
-      "headOid": "650b842919a338aeca7308b5cd0e44b54a8eff43"
+      "additions": 1328501,
+      "deletions": 475650,
+      "headOid": "9929209d58cabe66320ef216cf8ac37874cb4b4e"
     },
     "MyFutureSelf/mfs-gtm": {
       "additions": 324994,
@@ -66,14 +66,14 @@
       "headOid": "fc033b033c62152d40ca48b54eaf59297cc439eb"
     },
     "MyFutureSelf/myfutureself-android": {
-      "additions": 2409336,
-      "deletions": 559890,
-      "headOid": "bad43d943366c94210de71ae9e117b16acc9761e"
+      "additions": 2410899,
+      "deletions": 559922,
+      "headOid": "b1d0c5828db40588d97dacf296b5c9082b113842"
     },
     "MyFutureSelf/myfutureself-edu": {
-      "additions": 11908190,
-      "deletions": 4008502,
-      "headOid": "5efc210a2d3eed5f974fde37e54590223b2d9bc7"
+      "additions": 11917052,
+      "deletions": 4009186,
+      "headOid": "2b6ab49079efa859f10fbd297e42295c2cd53f61"
     },
     "MyFutureSelf/myfutureself-raise-crm": {
       "additions": 177227,
@@ -81,9 +81,9 @@
       "headOid": "d0d8966422f23055894097f548a87dc1317c13f0"
     },
     "MyFutureSelf/myfutureself-website": {
-      "additions": 147085,
-      "deletions": 16684,
-      "headOid": "2b8d044eef984f37c54b6e0598dfb06e8a375cd9"
+      "additions": 153330,
+      "deletions": 25529,
+      "headOid": "592bfb272b335e3f9e3c692e3803fe88b217652a"
     },
     "MyFutureSelf/status": {
       "additions": 780,
@@ -98,7 +98,7 @@
     "PostHog/posthog-js": {
       "additions": 44,
       "deletions": 1,
-      "headOid": "0b376f9420e348b4ebe7bd8c6b786c3cace5de0a"
+      "headOid": "7522b7417488df07525e584c179147ef73e0645f"
     },
     "hperwin/NotchLimits": {
       "additions": 312,
@@ -136,14 +136,14 @@
       "headOid": "744fda23fc2780d8ca9579ccebf0db00daab98c4"
     },
     "kayahickindev/jett-spotify-sync": {
-      "additions": 2553,
-      "deletions": 273,
-      "headOid": "cf012245c833a9de4b0ed97cde70b9acc603e52b"
+      "additions": 3346,
+      "deletions": 387,
+      "headOid": "32f743bf7f18cb6f0dd184fe277e6dae56ea1fcc"
     },
     "kayahickindev/kaya-personal-brain": {
-      "additions": 93867,
+      "additions": 93910,
       "deletions": 9,
-      "headOid": "cad08e5bc59c52d39269e0af132340e115aa783e"
+      "headOid": "74932b2f0c7e5833f991539932b28d6ae676d808"
     },
     "kayahickindev/kaya-site": {
       "additions": 30464,
@@ -153,7 +153,7 @@
     "kayahickindev/kayahickindev": {
       "additions": 9201,
       "deletions": 4219,
-      "headOid": "e4f80fe263245b7eb9f595efb3f2d53fc5ca1bce"
+      "headOid": "24a8928540f6262c26429321d8eaf886174233ae"
     },
     "kayahickindev/leadboost-sites": {
       "additions": 220505,
@@ -203,12 +203,12 @@
     "react/react-native": {
       "additions": 156,
       "deletions": 3,
-      "headOid": "a04d9cc4c5bec93223653914d001c4a33cfd9589"
+      "headOid": "b2d55a604da9717a2d4b18a8853d5fd2bfcdafba"
     },
     "superwall/expo-superwall": {
       "additions": 70,
       "deletions": 5,
-      "headOid": "bcde4bc54491ed294d6e7b0bae8013803596c684"
+      "headOid": "b24c2db3dd9559d2a8aeb5497965d0dd7363cb92"
     }
   },
   "version": 1
