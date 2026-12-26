@@ -1,68 +1,72 @@
 {
   "languages": [
     {
-      "bytes": 181158399,
+      "bytes": 182115112,
       "name": "PLpgSQL"
     },
     {
-      "bytes": 135038759,
+      "bytes": 155877235,
       "name": "TypeScript"
     },
     {
-      "bytes": 92221579,
+      "bytes": 110699041,
       "name": "JavaScript"
     },
     {
-      "bytes": 73628599,
+      "bytes": 82192671,
       "name": "Swift"
     },
     {
-      "bytes": 24526535,
+      "bytes": 26566100,
       "name": "HTML"
     },
     {
-      "bytes": 9397966,
-      "name": "Kotlin"
-    },
-    {
-      "bytes": 8113015,
+      "bytes": 23971795,
       "name": "Python"
     },
     {
-      "bytes": 7534212,
+      "bytes": 10127628,
+      "name": "Kotlin"
+    },
+    {
+      "bytes": 7998953,
       "name": "C++"
     },
     {
-      "bytes": 4565798,
+      "bytes": 6111886,
       "name": "CSS"
     },
     {
-      "bytes": 2478294,
+      "bytes": 3448502,
       "name": "Shell"
     },
     {
-      "bytes": 2134403,
+      "bytes": 2334297,
       "name": "Objective-C++"
     },
     {
-      "bytes": 976312,
+      "bytes": 999896,
       "name": "Objective-C"
     },
     {
-      "bytes": 652054,
+      "bytes": 665823,
       "name": "Ruby"
     },
     {
-      "bytes": 371651,
+      "bytes": 381820,
       "name": "Java"
     },
     {
-      "bytes": 180195,
+      "bytes": 183041,
       "name": "CMake"
     },
     {
-      "bytes": 107337,
+      "bytes": 110982,
       "name": "C"
+    },
+    {
+      "bytes": 31848,
+      "name": "Prolog"
     },
     {
       "bytes": 21152,
@@ -73,12 +77,16 @@
       "name": "Gherkin"
     },
     {
-      "bytes": 3388,
+      "bytes": 3390,
       "name": "Dockerfile"
     },
     {
       "bytes": 1304,
       "name": "Vue"
+    },
+    {
+      "bytes": 865,
+      "name": "Rust"
     },
     {
       "bytes": 327,
