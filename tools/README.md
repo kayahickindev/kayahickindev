@@ -12,25 +12,24 @@ python3 -m unittest discover -s tests
 
 The refresh needs `ACCESS_TOKEN` with private-repository read access.
 Set `REQUIRE_GITHUB_STATS=1` and `WRITE_REFRESH_STATE=1` for a complete refresh.
-The scheduled workflow uses the existing Actions secret and runs every six hours
-at 00:40, 06:40, 12:40 and 18:40 UTC. The personal site's daily metrics workflow
-also dispatches a refresh when its snapshot is ready. GitHub hosts both workflows;
-they do not depend on a local process or an open conversation. Scheduled runs can
-be delayed by GitHub; `profile_refresh_state.json` records the source and refresh
-timestamps for freshness checks.
+GitHub Actions prepares one `profile-stats/YYYY-MM-DD` branch per UTC day.
+The website dispatch and a daily 07:37 UTC schedule share a concurrency group.
+Each skips an already prepared or published day. To retry a failed collection,
+run **Update profile stats** on main. Failures leave the live cards unchanged.
 
-Do not enable `SKIP_IF_REFRESHED_TODAY` in the workflow: that legacy daily-fallback
-gate would suppress the remaining refreshes after the first success each day.
-The per-repository cache already avoids recounting unchanged histories.
+The daily Codex task reviews the generated diff, opens a pull request and
+merges it after **Verify profile** passes on its head commit. The six generated
+files are the two cards, language totals, line-count cache, download history and
+`profile_refresh_state.json`. The state records source and refresh timestamps.
 
 ## Data and freshness
 
-Product metrics come from `https://kayahickin.com/api/profile-metrics`; fallback
-snapshots and snapshots older than 48 hours are rejected. Downloads, paid
-subscriptions and actions use exact raw counts. Paid subscriptions uses
-`paidSubscribers`, not the legacy `paidSubscribersEver` display value. ARR keeps
-the source's public display precision. Freshness timestamps stay in
-`profile_refresh_state.json`, outside the visible card.
+Product metrics come from `https://kayahickin.com/api/profile-metrics`. Scheduled
+collection requires today's UTC snapshot. Local runs reject fallback data and
+snapshots older than 48 hours. Downloads and actions use exact public counts.
+Paid subscriptions use the site's `payingSubscribers.display` thousand floor
+including the plus sign. ARR also keeps the source's public display precision.
+Freshness timestamps stay outside the visible card.
 
 GitHub activity includes private repositories. Lines added and removed sum the
 user's non-merge commits on code repositories' default branches. They describe
@@ -45,9 +44,10 @@ repository is recounted from scratch, 25 commits per page, shrinking to 5 or 1 a
 persistent timeouts. Never go back to recounting whole histories on every new
 commit: that is what froze the card from 2026-10-31 to 2026-11-18.
 
-Each completed repository is checkpointed before moving on. A later failure
-still prevents publishing partial card totals, but the workflow commits the
-checkpoint so the next run resumes from it. The contributed-repositories lookup
+Each completed repository is checkpointed by GitHub ID to keep private
+repository names out of new commits. On a collection failure, the workflow
+caches progress for a retry on the same revision without publishing it.
+The contributed-repositories lookup
 times out often on GitHub's side; when it stays unavailable, the repositories
 already in the cache stand in for it.
 `language_stats.json` uses GitHub-detected bytes from the same repository set.

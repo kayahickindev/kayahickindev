@@ -1,8 +1,8 @@
 """Refresh the live data baked into dark_mode.svg / light_mode.svg.
 
-Runs every six hours and after kayahickin.com publishes its daily snapshot
-through GitHub Actions. MyFutureSelf traction comes from the site's public
-JSON snapshot; GitHub activity comes from the GitHub API.
+Runs daily through GitHub Actions after the site publishes its snapshot.
+MyFutureSelf traction comes from the site's public JSON snapshot.
+GitHub activity comes from the GitHub API.
 The workflow requires an ACCESS_TOKEN with private-repo read access so that the
 GitHub and lines-of-code totals cannot silently degrade to public-only data.
 
@@ -40,9 +40,8 @@ REQUIRED_RAW_SITE_METRICS = (
     "appStoreRating",
     "appStoreReviews",
     "futureSelfActions",
-    "paidSubscribers",
 )
-REQUIRED_DISPLAY_SITE_METRICS = ("arr",)
+REQUIRED_DISPLAY_SITE_METRICS = ("arr", "payingSubscribers")
 
 # value ids on one line -> the dots tspan that absorbs their length changes
 LINE_GROUPS = [
@@ -209,6 +208,10 @@ def fetch_site_stats(url=METRICS_URL, now=None):
             f"profile metrics are not fresh: generatedAt={generated_at}, age={age}"
         )
 
+    if (os.environ.get("REQUIRE_TODAYS_METRICS") == "1"
+            and generated.astimezone(timezone.utc).date() != now.astimezone(timezone.utc).date()):
+        raise RuntimeError("waiting for today's profile metrics")
+
     metrics = snapshot["metrics"]
 
     def raw(name):
@@ -230,9 +233,15 @@ def fetch_site_stats(url=METRICS_URL, now=None):
     for name in REQUIRED_DISPLAY_SITE_METRICS:
         display(name)
 
+    # The site intentionally publishes a lower bound. Never substitute an
+    # exact count or the differently defined paidSubscribersEver metric.
+    paid = display("payingSubscribers")
+    if not re.fullmatch(r"[1-9][0-9]{0,2}(?:,[0-9]{3})*,000\+", paid):
+        raise RuntimeError("invalid profile metric payingSubscribers display")
+
     values = {
         "downloads_data": f'{raw("appDownloads"):,.0f}',
-        "paid_data": f'{raw("paidSubscribers"):,.0f}',
+        "paid_data": paid,
         "arr_data": display("arr"),
         "actions_data": f'{raw("futureSelfActions"):,.0f}',
         "rating_data": f'{raw("appStoreRating"):.1f}',
@@ -578,8 +587,26 @@ def fetch_cached_repo_loc(name, author_id, token, loc_cache, checkpoint=None):
     }
 
 
+def cached_repositories(cache, token):
+    """Resolve stored GitHub IDs only if the contributed-repos query timed out."""
+    names = {key: key for key in cache if "/" in key}  # legacy owner/name keys
+    ids = [key for key in cache if "/" not in key]
+    if ids:
+        result = graphql("""
+          query($ids: [ID!]!) {
+            nodes(ids: $ids) { ... on Repository { id nameWithOwner } }
+          }""", {"ids": ids}, token, "cached repositories")
+        for node in result["nodes"]:
+            if not node:
+                raise RuntimeError("could not resolve a cached repository")
+            names[node["nameWithOwner"]] = node["id"]
+    return names
+
+
 def fetch_stats(token, loc_cache_path=None, language_stats_path=None):
     _, user = gh("/user", token)
+    if user.get("login", LOGIN) != LOGIN:
+        raise RuntimeError("profile statistics require the profile owner's account")
     followers = user["followers"]
 
     owned = []
@@ -592,6 +619,8 @@ def fetch_stats(token, loc_cache_path=None, language_stats_path=None):
         page += 1
 
     _, pr_search = gh(f"/search/issues?q=type:pr+author:{LOGIN}+is:merged&per_page=1", token)
+    if pr_search.get("incomplete_results"):
+        raise RuntimeError("GitHub returned an incomplete merged PR count")
     prs_merged = pr_search["total_count"]
 
     data = graphql("""
@@ -626,43 +655,47 @@ def fetch_stats(token, loc_cache_path=None, language_stats_path=None):
           query {
             viewer {
               repositoriesContributedTo(first: 100, contributionTypes: [COMMIT]) {
-                nodes { nameWithOwner }
+                nodes { id nameWithOwner }
               }
             }
           }""", {}, token, "contributed repositories")
-        contributed_names = [
-            node["nameWithOwner"]
+        contributed = {
+            node["nameWithOwner"]: node["id"]
             for node in contributed_data["viewer"]["repositoriesContributedTo"]["nodes"]
-        ]
+        }
     except RuntimeError as exc:
         if "unavailable: HTTP 5" not in str(exc) or not loc_cache:
             raise
-        contributed_names = list(loc_cache)
-        print(f"{exc}; using the {len(contributed_names)} repositories already counted")
+        contributed = cached_repositories(loc_cache, token)
+        print(f"{exc}; using the {len(contributed)} repositories already counted")
 
-    names = list(dict.fromkeys(
-        [r["full_name"] for r in owned] + contributed_names
-    ))
+    # Use stable GitHub IDs in the public checkpoint, not private repository
+    # names. Old checkpoints keyed by owner/name are still usable on upgrade.
+    repos = {r["full_name"]: r["node_id"] for r in owned}
+    repos.update(contributed)
     refreshed_cache = {}
     language_totals = {}
     adds = dels = 0
-    for name in names:
-        _, languages = gh(f"/repos/{name}/languages", token)
+    for name, repo_id in repos.items():
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::add-mask::{name}")
+        _, languages = gh_read(f"/repos/{name}/languages", token)
         if not languages:
             print(f"skipping {name}: no GitHub-detected source languages")
             continue
         if name not in forks:
             for language, byte_count in languages.items():
                 language_totals[language] = language_totals.get(language, 0) + byte_count
-        def checkpoint(entry, name=name):
-            save_loc_cache(loc_cache_path, {**loc_cache, **refreshed_cache, name: entry})
+        def checkpoint(entry, key=repo_id):
+            save_loc_cache(loc_cache_path, {**loc_cache, **refreshed_cache, key: entry})
 
-        repo_loc = fetch_cached_repo_loc(name, author_id, token, loc_cache, checkpoint)
+        cached = loc_cache.get(repo_id, loc_cache.get(name))
+        repo_loc = fetch_cached_repo_loc(name, author_id, token, {name: cached}, checkpoint)
         if not repo_loc:
             print(f"skipping {name}: no default-branch commit")
             continue
         repo_adds, repo_dels, cache_entry = repo_loc
-        refreshed_cache[name] = cache_entry
+        refreshed_cache[repo_id] = cache_entry
         # Checkpoint only complete repository totals. A later failure still
         # aborts card publication, but the next attempt can reuse this work.
         save_loc_cache(loc_cache_path, {**loc_cache, **refreshed_cache})
