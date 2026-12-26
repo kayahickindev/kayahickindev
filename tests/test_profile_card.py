@@ -124,7 +124,7 @@ class ProfileCardTests(unittest.TestCase):
                 "appStoreReviews": {"raw": 973},
                 "futureSelfActions": {"raw": 163363},
                 "coachingValueDelivered": {"raw": 10618595},
-                "paidSubscribers": {"raw": 2737, "label": "Paid Subscriptions"},
+                "payingSubscribers": {"raw": 2000, "display": "2,000+"},
                 "paidSubscribersEver": {
                     "display": "2.7K+",
                     "label": "Active Paid Subscribers",
@@ -142,11 +142,35 @@ class ProfileCardTests(unittest.TestCase):
 
         self.assertEqual(generated_at, "2026-07-14T04:15:41.262Z")
         self.assertEqual(values["downloads_data"], "30,000")
-        self.assertEqual(values["paid_data"], "2,737")
+        self.assertEqual(values["paid_data"], "2,000+")
         self.assertEqual(values["arr_data"], "$113K+")
         self.assertEqual(values["actions_data"], "163,363")
         self.assertEqual(values["rating_data"], "4.7")
         self.assertEqual(values["reviews_data"], "973")
+
+    def test_paid_count_requires_the_public_floor_even_if_exact_counts_exist(self):
+        snapshot = self.site_snapshot()
+        snapshot["metrics"]["paidSubscribers"] = {"raw": 2737}
+        now = datetime(2026, 7, 14, 12, tzinfo=timezone.utc)
+        with mock.patch.object(update_readme, "fetch_json_url", return_value=snapshot):
+            values, _ = update_readme.fetch_site_stats(now=now)
+            self.assertEqual(values["paid_data"], "2,000+")
+            for display in (None, " ", "2,737", "2,737+", "2.7K+", "2,000+<"):
+                with self.subTest(display=display):
+                    snapshot["metrics"]["payingSubscribers"]["display"] = display
+                    with self.assertRaisesRegex(RuntimeError, "payingSubscribers"):
+                        update_readme.fetch_site_stats(now=now)
+            del snapshot["metrics"]["payingSubscribers"]
+            with self.assertRaisesRegex(RuntimeError, "payingSubscribers"):
+                update_readme.fetch_site_stats(now=now)
+
+    def test_daily_refresh_waits_for_new_snapshot(self):
+        with (
+            mock.patch.dict(update_readme.os.environ, {"REQUIRE_TODAYS_METRICS": "1"}),
+            mock.patch.object(update_readme, "fetch_json_url", return_value=self.site_snapshot()),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "today"):
+                update_readme.fetch_site_stats(now=datetime(2026, 7, 15, 6, tzinfo=timezone.utc))
 
     def test_stale_personal_site_snapshot_is_rejected(self):
         now = datetime(2026, 7, 17, 12, tzinfo=timezone.utc)
@@ -249,7 +273,7 @@ class ProfileCardTests(unittest.TestCase):
             if path == "/user":
                 return 200, {"followers": 9}
             if path.startswith("/user/repos"):
-                return 200, [{"full_name": "kayahickindev/profile"}]
+                return 200, [{"full_name": "kayahickindev/profile", "node_id": "R_profile"}]
             if path.startswith("/search/issues"):
                 return 200, {"total_count": 591}
             if path.endswith("/languages"):
@@ -325,7 +349,7 @@ class ProfileCardTests(unittest.TestCase):
             "/user": (200, {"followers": 9}),
             "/user/repos?affiliation=owner&per_page=100&page=1": (
                 200,
-                [{"full_name": "kayahickindev/profile"}],
+                [{"full_name": "kayahickindev/profile", "node_id": "R_profile"}],
             ),
         }
 
@@ -371,8 +395,8 @@ class ProfileCardTests(unittest.TestCase):
                 return 200, {"followers": 9}
             if path.startswith("/user/repos"):
                 return 200, [
-                    {"full_name": "kayahickindev/profile"},
-                    {"full_name": "kayahickindev/calendar-fixture"},
+                    {"full_name": "kayahickindev/profile", "node_id": "R_profile"},
+                    {"full_name": "kayahickindev/calendar-fixture", "node_id": "R_calendar-fixture"},
                 ]
             if path.startswith("/search/issues"):
                 return 200, {"total_count": 591}
@@ -546,7 +570,7 @@ class ProfileCardTests(unittest.TestCase):
             if path == "/user":
                 return 200, {"followers": 9}
             if path.startswith("/user/repos"):
-                return 200, [{"full_name": "owner/first"}, {"full_name": "owner/second"}]
+                return 200, [{"full_name": "owner/first", "node_id": "R_first"}, {"full_name": "owner/second", "node_id": "R_second"}]
             if path.startswith("/search/issues"):
                 return 200, {"total_count": 10}
             if path.endswith("/languages"):
@@ -566,7 +590,7 @@ class ProfileCardTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "history unavailable"):
                     update_readme.fetch_stats("secret", loc_cache_path=cache_path)
             cache = update_readme.load_loc_cache(cache_path)
-        self.assertEqual(cache, {"owner/first": {
+        self.assertEqual(cache, {"R_first": {
             "headOid": "head", "additions": 120, "deletions": 20,
         }})
 
@@ -804,7 +828,7 @@ class ProfileCardTests(unittest.TestCase):
             if path == "/user":
                 return 200, {"followers": 9}
             if path.startswith("/user/repos"):
-                return 200, [{"full_name": "me/owned"}]
+                return 200, [{"full_name": "me/owned", "node_id": "R_owned"}]
             if path.startswith("/search/issues"):
                 return 200, {"total_count": 10}
             if path.endswith("/languages"):
@@ -829,6 +853,16 @@ class ProfileCardTests(unittest.TestCase):
                     update_readme.fetch_stats("secret", loc_cache_path=cache_path)
         self.assertEqual(values["loc_add"], "100")
         self.assertEqual(values["loc_del"], "6")
+
+    def test_repository_ids_resolve_on_listing_failure(self):
+        cache = {"R_one": {}, "old/style": {}}
+        nodes = [{"id": "R_one", "nameWithOwner": "org/project"}]
+        with mock.patch.object(update_readme, "graphql", return_value={"nodes": nodes}):
+            self.assertEqual(update_readme.cached_repositories(cache, "secret"),
+                             {"org/project": "R_one", "old/style": "old/style"})
+            nodes[0] = None
+            with self.assertRaisesRegex(RuntimeError, "could not resolve"):
+                update_readme.cached_repositories(cache, "secret")
 
     def test_refresh_state_gates_same_day_fallback(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -858,8 +892,8 @@ class ProfileCardTests(unittest.TestCase):
             if path == "/user":
                 return 200, {"followers": 9}
             if path.startswith("/user/repos"):
-                return 200, [{"full_name": "me/app", "fork": False},
-                             {"full_name": "me/react-native", "fork": True}]
+                return 200, [{"full_name": "me/app", "node_id": "R_app", "fork": False},
+                             {"full_name": "me/react-native", "node_id": "R_react-native", "fork": True}]
             if path.startswith("/search/issues"):
                 return 200, {"total_count": 10}
             if path == "/repos/me/app/languages":

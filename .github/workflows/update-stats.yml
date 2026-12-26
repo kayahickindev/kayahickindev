@@ -4,8 +4,8 @@ on:
   repository_dispatch:
     types: [profile-metrics-updated]
   schedule:
-    # Refresh every six hours, independently of the daily product-snapshot dispatch.
-    - cron: "40 */6 * * *"
+    # The website normally has a new snapshot by 05:20 UTC.
+    - cron: "37 7 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,46 +17,64 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Skip a day already published or prepared
+        id: daily
+        run: |
+          day=$(date -u +%F)
+          branch="profile-stats/$day"
+          if [[ "$(jq -r .refreshedOn profile_refresh_state.json)" == "$day" ]]; then
+            echo "Already published for $day"
+          elif [[ -n "$(git ls-remote --heads origin "refs/heads/$branch")" ]]; then
+            echo "Already prepared $branch"
+          else
+            echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v6
+        if: steps.daily.outputs.branch
         with:
           python-version: "3.12"
-      - name: Refresh SVG stats
-        # Shorter than the job limit, so a slow run fails here and the
-        # checkpoint step below still has time to save what was counted.
-        timeout-minutes: 24
+      - uses: actions/cache/restore@v5
+        if: steps.daily.outputs.branch
+        with:
+          path: loc_cache.json
+          key: profile-loc-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: profile-loc-${{ github.sha }}-
+      - name: Refresh from today's public snapshot and GitHub activity
+        if: steps.daily.outputs.branch
+        timeout-minutes: 30
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
           REQUIRE_GITHUB_STATS: "1"
-          PROFILE_METRICS_URL: https://kayahickin.com/api/profile-metrics
-          PROFILE_SITE_MAX_AGE_HOURS: "48"
+          REQUIRE_TODAYS_METRICS: "1"
           REFRESH_TRIGGER: ${{ github.event_name }}
           WRITE_REFRESH_STATE: "1"
-        # Unbuffered, so a run that is cut off still shows how far it got.
         run: python -u update_readme.py
-      - name: Keep counted repositories when the refresh fails
-        # The cards only change on a complete refresh. The per-repository line
-        # counts are safe to keep, and the next run resumes from them instead
-        # of starting over.
-        if: ${{ failure() || cancelled() }}
+      - name: Keep line-count progress for a retry on the same revision
+        if: failure() && steps.daily.outputs.branch
+        uses: actions/cache/save@v5
+        with:
+          path: loc_cache.json
+          key: profile-loc-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Rebuild and verify both cards
+        if: steps.daily.outputs.branch
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add loc_cache.json
-          git diff --cached --quiet || (git commit -m "chore: checkpoint line counts" && git push)
-      - name: Rebuild the cards
-        # Redraws both panels from the language totals and downloads history
-        # the refresh just wrote, carrying the fresh stat values over from
-        # dark_mode.svg. Stdlib only, so no install step is needed.
-        run: python tools/build_svg.py
-      - name: Verify refreshed cards and updater
-        run: python -m unittest discover -s tests
-      - name: Commit and push if changed
+          python tools/build_svg.py
+          python -m unittest discover -s tests
+      - name: Prepare a branch for review
+        if: steps.daily.outputs.branch
+        env:
+          BRANCH: ${{ steps.daily.outputs.branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dark_mode.svg light_mode.svg loc_cache.json language_stats.json profile_refresh_state.json metrics_history.json
-          git diff --cached --quiet || (git commit -m "chore: refresh profile stats" && git push)
+          git diff --cached --check
+          git commit -m "chore: refresh profile stats for ${BRANCH#*/}"
+          git push origin "HEAD:refs/heads/$BRANCH"

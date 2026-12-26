@@ -1,0 +1,26 @@
+name: Verify profile
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check the updater and both committed cards
+        run: |
+          python -m unittest discover -s tests
+          python tools/build_svg.py
+          git diff --exit-code -- dark_mode.svg light_mode.svg
