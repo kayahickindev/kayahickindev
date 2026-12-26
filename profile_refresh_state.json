@@ -1,6 +1,6 @@
 {
-  "metricsGeneratedAt": "2026-12-07T05:16:35.632Z",
-  "refreshedAt": "2026-12-08T02:31:43.967594Z",
-  "refreshedOn": "2026-12-08",
-  "trigger": "schedule"
+  "metricsGeneratedAt": "2026-12-26T05:16:29.614Z",
+  "refreshedAt": "2026-12-26T17:48:40.068359Z",
+  "refreshedOn": "2026-12-26",
+  "trigger": "workflow_dispatch"
 }
