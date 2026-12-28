@@ -1,31 +1,31 @@
 {
   "languages": [
     {
-      "bytes": 182115112,
+      "bytes": 182120894,
       "name": "PLpgSQL"
     },
     {
-      "bytes": 155877235,
+      "bytes": 156730048,
       "name": "TypeScript"
     },
     {
-      "bytes": 110699041,
+      "bytes": 112158460,
       "name": "JavaScript"
     },
     {
-      "bytes": 82192671,
+      "bytes": 82709060,
       "name": "Swift"
     },
     {
-      "bytes": 26566100,
+      "bytes": 26606262,
       "name": "HTML"
     },
     {
-      "bytes": 23971795,
+      "bytes": 25102514,
       "name": "Python"
     },
     {
-      "bytes": 10127628,
+      "bytes": 10130959,
       "name": "Kotlin"
     },
     {
@@ -33,15 +33,15 @@
       "name": "C++"
     },
     {
-      "bytes": 6111886,
+      "bytes": 6129703,
       "name": "CSS"
     },
     {
-      "bytes": 3448502,
+      "bytes": 3454614,
       "name": "Shell"
     },
     {
-      "bytes": 2334297,
+      "bytes": 2351582,
       "name": "Objective-C++"
     },
     {
@@ -53,7 +53,7 @@
       "name": "Ruby"
     },
     {
-      "bytes": 381820,
+      "bytes": 382552,
       "name": "Java"
     },
     {
