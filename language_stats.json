@@ -1,47 +1,47 @@
 {
   "languages": [
     {
-      "bytes": 182115112,
+      "bytes": 182120894,
       "name": "PLpgSQL"
     },
     {
-      "bytes": 155877235,
+      "bytes": 157602325,
       "name": "TypeScript"
     },
     {
-      "bytes": 110699041,
+      "bytes": 113660539,
       "name": "JavaScript"
     },
     {
-      "bytes": 82192671,
+      "bytes": 82929427,
       "name": "Swift"
     },
     {
-      "bytes": 26566100,
-      "name": "HTML"
-    },
-    {
-      "bytes": 23971795,
+      "bytes": 27497042,
       "name": "Python"
     },
     {
-      "bytes": 10127628,
+      "bytes": 26653991,
+      "name": "HTML"
+    },
+    {
+      "bytes": 10153019,
       "name": "Kotlin"
     },
     {
-      "bytes": 7998953,
+      "bytes": 8034975,
       "name": "C++"
     },
     {
-      "bytes": 6111886,
+      "bytes": 6177803,
       "name": "CSS"
     },
     {
-      "bytes": 3448502,
+      "bytes": 3464699,
       "name": "Shell"
     },
     {
-      "bytes": 2334297,
+      "bytes": 2356882,
       "name": "Objective-C++"
     },
     {
@@ -53,7 +53,7 @@
       "name": "Ruby"
     },
     {
-      "bytes": 381820,
+      "bytes": 382886,
       "name": "Java"
     },
     {
@@ -73,12 +73,12 @@
       "name": "Metal"
     },
     {
-      "bytes": 4030,
-      "name": "Gherkin"
+      "bytes": 4139,
+      "name": "Dockerfile"
     },
     {
-      "bytes": 3390,
-      "name": "Dockerfile"
+      "bytes": 4030,
+      "name": "Gherkin"
     },
     {
       "bytes": 1304,
